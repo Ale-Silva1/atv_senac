@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esqueleto de Formulário de Registo</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .section-title {
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2 class="text-center mb-4">Registo de Utilizador</h2>
+
+        <form id="meuFormulario" action="form_cadastro.php" method="POST" enctype="multipart/form-data">
+            <!-- Secção: Dados Pessoais -->
+            <div class="mb-5">
+                <h4 class="section-title">Dados Pessoais</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nome</label>
+                        <input type="text" class="form-control" name="nome" placeholder="Ex: João" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Apelido</label>
+                        <input type="text" class="form-control" name="apelido" placeholder="Ex: Silva">
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" class="form-control" name="email" placeholder="joao@exemplo.com" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Data de Nascimento</label>
+                        <input type="date" class="form-control" name="data_nascimento" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secção: Preferências -->
+            <div class="mb-5">
+                <h4 class="section-title">Preferências</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">País de Residência</label>
+                        <select class="form-select" name="pais" required>
+                            <option value="" selected disabled>Escolha um país...</option>
+                            <option value="portugal">Portugal</option>
+                            <option value="brasil">Brasil</option>
+                            <option value="angola">Angola</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Nível de Experiência</label>
+                        <div class="mt-2">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="junior" name="experiencia" value="junior" required>
+                                <label class="form-check-label" for="junior">Júnior</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="pleno" name="experiencia" value="pleno" required>
+                                <label class="form-check-label" for="pleno">Pleno</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="senior" name="experiencia" value="senior" required>
+                                <label class="form-check-label" for="senior">Sénior</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Áreas de Interesse</label>
+                        <div class="d-flex flex-wrap gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="tech" name="interesses[]" value="tecnologia">
+                                <label class="form-check-label" for="tech">Tecnologia</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="design" name="interesses[]" value="design">
+                                <label class="form-check-label" for="design">Design</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="marketing" name="interesses[]" value="marketing">
+                                <label class="form-check-label" for="marketing">Marketing</label>
+                            </div>
+                            <div id="erroInteresses" style="color:red; display:none;">
+                                Selecione pelo menos uma área de interesse.
+                            </div>
+                        </div>
+                        <script>
+                            document.getElementById("meuFormulario").addEventListener("submit", function(event) {
+
+                                const checkboxes = document.querySelectorAll('input[name="interesses[]"]');
+                                const erro = document.getElementById("erroInteresses");
+
+                                let peloMenosUmMarcado = false;
+
+                                checkboxes.forEach(function(checkbox) {
+                                    if (checkbox.checked) {
+                                        peloMenosUmMarcado = true;
+                                    }
+                                });
+
+                                if (!peloMenosUmMarcado) {
+                                    event.preventDefault(); // impede envio do formulário
+                                    erro.style.display = "block";
+                                } else {
+                                    erro.style.display = "none";
+                                }
+                            });
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secção: Adicional -->
+            <div class="mb-5">
+                <h4 class="section-title">Informações Adicionais</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Currículo (PDF)</label>
+                        <input class="form-control" type="file" name="curriculo" accept=".pdf, .docx, .doc" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Expectativa Salarial: <span id="valor-salario">R$ 1000</span></label>
+                        <input type="range" class="form-range" min="1000" max="10000" step="100" name="exp_salario" id="salario_range" required>
+                        <script>
+                            rangeInput = document.getElementById('salario_range');
+                            const output = document.getElementById('valor-salario');
+
+                            rangeInput.addEventListener('input', function() {
+                                output.textContent = `R$ ${this.value}`;
+                            });
+                        </script>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Observações</label>
+                        <textarea class="form-control" name="observacao" rows="3" placeholder="Escreva aqui..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <button type="reset" class="btn btn-outline-secondary me-md-2">Limpar</button>
+                <button type="submit" class="btn btn-primary px-4">Submeter</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>
